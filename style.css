@@ -1,0 +1,340 @@
+/* Custom CSS untuk CodePad Editor */
+:root {
+    --vscode-bg: #1e1e1e;
+    --vscode-sidebar: #252526;
+    --vscode-active: #2d2d30;
+    --vscode-border: #3e3e42;
+    --vscode-blue: #007acc;
+    --vscode-green: #4ec9b0;
+    --vscode-purple: #c586c0;
+}
+
+/* Global Styles */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Font untuk editor */
+.font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+}
+
+/* Height calculation */
+.h-screen-minus-header {
+    height: calc(100vh - 49px);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #2d2d30;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
+
+/* Line Numbers */
+#line-numbers {
+    width: 50px;
+    user-select: none;
+    line-height: 1.5;
+}
+
+/* Code Editor */
+#code-editor {
+    line-height: 1.5;
+    tab-size: 2;
+    white-space: pre;
+}
+
+/* Syntax Highlighting (basic) */
+.hl-keyword {
+    color: #569cd6;
+}
+
+.hl-string {
+    color: #ce9178;
+}
+
+.hl-comment {
+    color: #6a9955;
+}
+
+.hl-function {
+    color: #dcdcaa;
+}
+
+.hl-tag {
+    color: #569cd6;
+}
+
+.hl-attribute {
+    color: #9cdcfe;
+}
+
+.hl-value {
+    color: #ce9178;
+}
+
+/* Tab Styling */
+.editor-tab {
+    padding: 10px 16px;
+    background-color: #2d2d30;
+    border-right: 1px solid #1e1e1e;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+}
+
+.editor-tab.active {
+    background-color: #1e1e1e;
+    border-top: 2px solid #007acc;
+}
+
+.editor-tab:hover:not(.active) {
+    background-color: #2a2d2e;
+}
+
+.editor-tab .close-btn {
+    margin-left: 8px;
+    padding: 2px;
+    border-radius: 2px;
+    opacity: 0.7;
+}
+
+.editor-tab .close-btn:hover {
+    background-color: #3e3e42;
+    opacity: 1;
+}
+
+/* Panel Tabs */
+.panel-tab {
+    flex: 1;
+    padding: 12px;
+    text-align: center;
+    background-color: #2d2d30;
+    border-bottom: 2px solid transparent;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.panel-tab.active {
+    background-color: #1e1e1e;
+    border-bottom-color: #007acc;
+}
+
+.panel-tab:hover:not(.active) {
+    background-color: #2a2d2e;
+}
+
+/* File Tree */
+.file-item {
+    padding: 6px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+}
+
+.file-item:hover {
+    background-color: #2a2d2e;
+}
+
+.file-item.active {
+    background-color: #094771;
+}
+
+.file-icon {
+    width: 20px;
+    margin-right: 6px;
+    text-align: center;
+}
+
+.file-name {
+    flex: 1;
+}
+
+.file-actions {
+    display: none;
+}
+
+.file-item:hover .file-actions {
+    display: flex;
+}
+
+/* Mobile Navigation */
+.mobile-nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #858585;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.mobile-nav-btn.active {
+    color: #007acc;
+    background-color: rgba(0, 122, 204, 0.1);
+}
+
+/* AI Chat */
+.ai-message {
+    padding: 10px 14px;
+    border-radius: 8px;
+    max-width: 90%;
+    margin-bottom: 10px;
+}
+
+.ai-message.user {
+    background-color: #00509e;
+    align-self: flex-end;
+    margin-left: auto;
+}
+
+.ai-message.assistant {
+    background-color: #2d2d30;
+    align-self: flex-start;
+}
+
+.ai-quick-action {
+    background-color: #2d2d30;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+
+.ai-quick-action:hover {
+    background-color: #3e3e42;
+    transform: translateY(-1px);
+}
+
+/* Loading Spinner */
+.ai-loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-left-color: #007acc;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Animasi Toast */
+@keyframes slideIn {
+    from {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+}
+
+.toast-show {
+    animation: slideIn 0.3s ease forwards;
+}
+
+.toast-hide {
+    animation: slideOut 0.3s ease forwards;
+}
+
+/* Animasi Sidebar */
+.sidebar-slide-in {
+    animation: slideInLeft 0.3s ease forwards;
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #code-editor {
+        font-size: 14px;
+    }
+    
+    #line-numbers {
+        width: 40px;
+        font-size: 12px;
+    }
+    
+    #right-panel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        z-index: 30;
+        display: none;
+    }
+    
+    #right-panel.active {
+        display: flex;
+    }
+    
+    .editor-tab {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
+
+/* Efek hover untuk tombol */
+button {
+    transition: all 0.2s ease;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* Highlight untuk baris aktif */
+.active-line {
+    background-color: rgba(0, 122, 204, 0.1);
+}
+
+/* Status Bar Animation */
+.pulse-save {
+    animation: pulse 0.5s ease;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
